@@ -15,3 +15,7 @@
 ## Project manifest
 
 `report-project.json`: class, type, profile, optional extension, optional core (dependency directory), include (explicit paths relative to root). `tools/project.py export|build --root PATH --type TYPE --profile PROFILE --out DIR` prepares a standalone tree including the framework and default content. No GitHub credentials are copied. Source documents and metadata remain editable. This is a preliminary API, not a normative compliance certificate.
+
+### Vertical spacing
+
+`\ReportSetEquationSpacing{6bp}` selects the display-math gap above and below each formula; the default uses one body baseline. `\ReportHeadingBeforeSkip`, `\ReportHeadingAfterSkip`, `\ReportCaptionGap`, `\ReportFloatTextGap`, and `\ReportFloatGap` are lengths for profile-level customization. Appendix designation, status and title form one uninterrupted heading block with the body baseline and no extra blank line.

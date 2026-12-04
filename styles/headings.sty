@@ -7,11 +7,15 @@
 \titleformat{\subsection}[hang]{\ReportHeadingFont}{\thesubsection}{0.7em}{}
 \titleformat{\subsubsection}[hang]{\ReportHeadingFont}{\thesubsubsection}{0.7em}{}
 \titleformat{name=\section,numberless}[block]{\ReportHeadingFont\centering}{}{0pt}{\MakeUppercase}
-\titlespacing{\section}{12.5mm}{0pt}{12pt}
-\titlespacing{\subsection}{12.5mm}{12pt}{12pt}
-\titlespacing{\subsubsection}{12.5mm}{12pt}{12pt}
-\titlespacing{name=\section,numberless}{0pt}{0pt}{12pt}
+\newlength{\ReportHeadingBeforeSkip}
+\newlength{\ReportHeadingAfterSkip}
+\setlength{\ReportHeadingBeforeSkip}{12pt}
+\setlength{\ReportHeadingAfterSkip}{12pt}
+\titlespacing{\section}{12.5mm}{0pt}{\ReportHeadingAfterSkip}
+\titlespacing{\subsection}{12.5mm}{\ReportHeadingBeforeSkip}{\ReportHeadingAfterSkip}
+\titlespacing{\subsubsection}{12.5mm}{\ReportHeadingBeforeSkip}{\ReportHeadingAfterSkip}
+\titlespacing{name=\section,numberless}{0pt}{0pt}{\ReportHeadingAfterSkip}
 % Explicit structural heading: independent of article/TOC language hooks.
-\newcommand{\ReportCenteredHeading}[1]{\par\begingroup\centering\ReportHeadingFont\MakeUppercase{#1}\par\endgroup\vspace{12pt}}
+\newcommand{\ReportCenteredHeading}[1]{\par\begingroup\centering\ReportHeadingFont\MakeUppercase{#1}\par\endgroup\nobreak\addvspace{\ReportHeadingAfterSkip}}
 \newcommand{\ReportStructural}[1]{\clearpage\phantomsection\ReportCenteredHeading{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\unnumberedsection}[1]{\ReportStructural{#1}}

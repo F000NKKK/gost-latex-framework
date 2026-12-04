@@ -4,3 +4,18 @@
 \newcommand{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand{\Laplace}{\mathcal{L}}
 \newcommand{\transfer}[2]{\frac{#1}{#2}}
+
+% GOST 7.32-2017 §6.8.1: one free line above and below displayed equations.
+% A profile may explicitly select another permitted spacing.
+\newcommand{\ReportEquationGap}{\baselineskip}
+\newcommand{\ReportSetEquationSpacing}[1]{\renewcommand{\ReportEquationGap}{#1}}
+\newcommand{\ReportApplyEquationSpacing}{%
+  \setlength{\abovedisplayskip}{\ReportEquationGap}%
+  \setlength{\belowdisplayskip}{\ReportEquationGap}%
+  \setlength{\abovedisplayshortskip}{\ReportEquationGap}%
+  \setlength{\belowdisplayshortskip}{\ReportEquationGap}%
+}
+\AtBeginDocument{%
+  \apptocmd{\normalsize}{\ReportApplyEquationSpacing}{}{\PackageError{gost-report}{Cannot configure equation spacing}{}}%
+  \ReportApplyEquationSpacing
+}

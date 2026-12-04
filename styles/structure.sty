@@ -11,8 +11,12 @@
 \newcommand{\ReportAppendix}[2][справочное]{%
   \clearpage
   \refstepcounter{reportappendix}%
-  \ReportCenteredHeading{Приложение \ReportAppendixLetter}%
-  \begin{center}(#1)\par\medskip\textbf{#2}\end{center}%
+  \begingroup
+    \centering\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+    {\ReportHeadingFont\MakeUppercase{Приложение \ReportAppendixLetter}\par}%
+    \nobreak{\normalfont\normalsize (#1)\par}%
+    \nobreak{\ReportHeadingFont #2\par}%
+  \endgroup\nobreak\addvspace{\ReportHeadingAfterSkip}%
   \addcontentsline{toc}{section}{Приложение \ReportAppendixLetter\space (#1). #2}%
   \setcounter{section}{0}%
   \setcounter{subsection}{0}%

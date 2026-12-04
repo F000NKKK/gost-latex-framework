@@ -35,6 +35,15 @@ def check(pdf, fixture=False):
             assert len(foot) == 1, (i, "missing or duplicate page number")
             assert abs((foot[0][1] + foot[0][2]) / 2 - width / 2) < 2, (i, "footer not centred")
             numbered += 1
+        # The appendix heading is three consecutive lines, not three blocks.
+        for j, l in enumerate(lines):
+            if l[0].startswith("ПРИЛОЖЕНИЕ ") and l[3] < 100:
+                assert j + 2 < len(lines), (i, "Incomplete appendix heading")
+                status, title = lines[j + 1:j + 3]
+                assert status[0] in ("(справочное)", "(обязательное)", "(рекомендуемое)"), (i, "Invalid appendix status")
+                first_gap = status[3] - l[3]
+                second_gap = title[3] - status[3]
+                assert abs(first_gap - second_gap) < 2 and 12 < first_gap < 28, (i, "Appendix heading spacing", first_gap, second_gap)
         if any(l[0] == "СОДЕРЖАНИЕ" for l in lines):
             seen_contents = True
     assert seen_contents and numbered, "Missing contents or numbered body"

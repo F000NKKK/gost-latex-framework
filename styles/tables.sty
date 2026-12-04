@@ -1,6 +1,9 @@
 \RequirePackage{array,tabularx,longtable,booktabs,multirow}
 \RequirePackage{caption}
 \DeclareCaptionFont{reportcaption}{\normalfont\ReportSingleSpacing}
+\newlength{\ReportCaptionGap}
+\setlength{\ReportCaptionGap}{6bp}
+\captionsetup{skip=\ReportCaptionGap}
 \captionsetup[table]{name=Таблица,position=top,labelsep=endash,justification=raggedright,singlelinecheck=false,font=reportcaption,labelfont=normalfont}
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \newcommand{\reporttablesize}{\setstretch{1}\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.25}}

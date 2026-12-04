@@ -4,3 +4,14 @@
 \captionsetup[figure]{name=Рисунок,position=bottom,labelsep=endash,justification=centering,singlelinecheck=false,font=reportcaption,labelfont=normalfont}
 \newcommand{\reportfigure}[4][0.85\linewidth]{\begin{figure}[htbp]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
 \newcommand{\ReportNumberWithinSections}{\counterwithin{table}{section}\counterwithin{figure}{section}\counterwithin{equation}{section}}
+
+% Explicit layout defaults; profiles may override these lengths.
+\newlength{\ReportFloatTextGap}
+\newlength{\ReportFloatGap}
+\setlength{\ReportFloatTextGap}{12pt}
+\setlength{\ReportFloatGap}{12pt}
+\AtBeginDocument{%
+  \setlength{\textfloatsep}{\ReportFloatTextGap}%
+  \setlength{\intextsep}{\ReportFloatTextGap}%
+  \setlength{\floatsep}{\ReportFloatGap}%
+}
