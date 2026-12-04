@@ -1,5 +1,14 @@
-name: Framework regression tests
-on: [push, pull_request, workflow_dispatch]
+name: Build and publish examples
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   compile:
     runs-on: ubuntu-latest
@@ -11,10 +20,37 @@ jobs:
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode tests/inheritance.tex
       - run: python3 tools/project.py export --type Thesis
       - run: python3 tools/project.py build --type Thesis
+      - name: Prepare downloadable examples
+        run: |
+          mkdir -p publish
+          cp main.pdf publish/report.pdf
+          cp demo.pdf publish/demo.pdf
+          cp dist/thesis-gost.pdf publish/thesis.pdf
+          cp dist/thesis-gost-overleaf.zip publish/thesis-overleaf.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: framework-pdfs
-          path: |
-            '*.pdf'
-            dist/*.pdf
-            dist/*.zip
+          name: compiled-examples
+          path: publish/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-examples
+          path: publish
+      - name: Publish compiled examples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="examples-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" publish/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" publish/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Compiled examples · ${GITHUB_SHA:0:12}" --notes "Automatically compiled from commit $GITHUB_SHA. PDF examples and portable Overleaf project." --latest
+          fi
