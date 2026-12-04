@@ -38,7 +38,9 @@
   \par\vfill\centering\ReportField{city}\space\ReportField{year}\par
   \endgroup\clearpage
 }
-\newcommand{\ReportDatedSignatureRow}[2]{#1\par#2 & \rule{18mm}{.4pt}\par подпись & \rule{23mm}{.4pt}\par дата\\[3mm]}
+\newlength{\ReportDatedSignatureGap}
+\setlength{\ReportDatedSignatureGap}{3mm}
+\newcommand{\ReportDatedSignatureRow}[2]{#1\par#2 & \rule{18mm}{.4pt}\par подпись & \rule{23mm}{.4pt}\par дата\\\noalign{\vskip\ReportDatedSignatureGap}}
 \newcommand{\ReportSignatureRow}[2]{#1 & \rule{18mm}{.4pt} & #2\\[4mm]}
 \newcommand{\ReportTitle}{%
   \begin{ReportTitlePage}

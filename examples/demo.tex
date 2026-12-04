@@ -13,14 +13,17 @@
 Пример оформления выполнен с учётом ГОСТ 7.32-2017 [1]. Математическая зависимость приведена в формуле~\eqref{eq:demo}, данные — в таблице~\ref{tab:demo}, график — на рисунке~\ref{fig:demo}. Код расчёта приведён в приложении~\ref{app:demo}, контроль нумерации — в приложении~\ref{app:second}.
 \section{Математическая модель}
 \subsection{Расчёт}
+Рассмотрим зависимость, заданную формулой~\eqref{eq:demo}:
 \begin{equation}\label{eq:demo} f(x)=x^2.\end{equation}
+Результат вычисления при \(x=2\) приведён в таблице~\ref{tab:demo}.
 \begin{table}[H]
 \reporttable{Пример данных}{tab:demo}
 \reporttablesize
 \begin{tabularx}{\linewidth}{|Y|Y|}\hline $x$&$f(x)$\\\hline 2&4\\\hline\end{tabularx}
 \end{table}
+График функции на отрезке от 0 до 3 представлен на рисунке~\ref{fig:demo}.
 \begin{figure}[H]\centering
-\begin{tikzpicture}\begin{axis}[width=.75\linewidth,height=55mm,xlabel={$x$},ylabel={$f(x)$}]\addplot[black,domain=0:3]{x^2};\end{axis}\end{tikzpicture}
+\begin{tikzpicture}\begin{axis}[width=.75\linewidth,height=55mm,xlabel={$x$},ylabel={$f(x)$},grid=major,xmin=0,xmax=3,ymin=0,ymax=9,tick label style={/pgf/number format/fixed,/pgf/number format/use comma,font=\fontsize{12}{14}\selectfont}]\addplot[black,domain=0:3]{x^2};\end{axis}\end{tikzpicture}
 \caption{Пример графика}\label{fig:demo}\end{figure}
 \ReportConclusion
 Продемонстрированы основные элементы.
@@ -35,6 +38,6 @@ print(2**2)
 \end{lstlisting}
 \begin{equation}\label{eq:appendix}f(2)=4.\end{equation}
 \ReportAppendix{Контроль нумерации}\label{app:second}
-В приложении~\ref{app:demo} приведена формула~\eqref{eq:appendix}.
+В приложении~\ref{app:demo} приведена формула~\eqref{eq:appendix}. Для второго значения аргумента получаем:
 \begin{equation} f(3)=9.\end{equation}
 \end{document}
