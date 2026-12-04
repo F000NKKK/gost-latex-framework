@@ -1,21 +1,23 @@
 \begin{titlepage}
 \thispagestyle{empty}
+\setlength{\parindent}{0pt}
 \begin{center}
 \UniversityFull\\
-\UniversityName\\[2mm]
-\Department
-\vfill
-{\bfseries ОТЧЁТ}\\[3mm]
+\UniversityName\\
+\Department\par
+\vspace{125.64pt}
+\textbf{ОТЧЁТ}\\
 по \ReportType{} № \LabNumber\\
 по дисциплине «\Discipline»\\
 студента группы \StudentGroup\\
-\StudentFull\\[12mm]
-Тема: «\ReportTopic»\\[2mm]
-Вариант № \ReportVariant
+\StudentFull\par
+\vspace{62.82pt}
+\textbf{Тема: «\ReportTopic»}\\
+\ifx\ReportVariant\empty\else Вариант № \ReportVariant\fi
 \end{center}
-\vfill
-\noindent\begin{tabularx}{\textwidth}{@{}X r@{}}
-\TeacherTitle & \TeacherShort\\[6mm]
+\vspace{83.76pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
+\TeacherTitle & \TeacherShort\\[41.88pt]
 Студент & \StudentShort
 \end{tabularx}
 \vfill

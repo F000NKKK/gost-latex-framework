@@ -1,0 +1,8 @@
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{20.94}\selectfont}{\thesection.}{1.5mm}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{14}{20.94}\selectfont}{\thesubsection.}{4mm}{}
+\titleformat{name=\section,numberless}{\normalfont\bfseries\centering\fontsize{14}{20.94}\selectfont}{}{0pt}{}
+\titlespacing{\section}{12.5mm}{12pt}{12pt}
+\titlespacing{\subsection}{12.5mm}{12pt}{12pt}
+\titlespacing{name=\section,numberless}{0pt}{0pt}{12pt}
+\newcommand{\unnumberedsection}[1]{\clearpage\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}

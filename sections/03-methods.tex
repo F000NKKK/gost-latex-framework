@@ -1,9 +1,17 @@
-\section{Математическая модель системы}
+\clearpage
+\section{Задание 1. Апериодическое звено, охваченное обратной связью}
 \subsection{Исходные данные}
-Вариант № \ReportVariant. Параметры системы указываются в соответствии с заданием.
-\subsection{Вывод передаточной функции}
-Из уравнения $T\,\frac{dy(t)}{dt}+y(t)=k\,x(t)$ при нулевых начальных условиях следует
-\begin{align}
- (Ts+1)Y(s)&=kX(s),\\
- W(s)&=\frac{k}{Ts+1}.
-\end{align}
+Апериодическое звено с передаточной функцией $W(s)=\frac{K}{Ts+1}$ охвачено положительной обратной связью (рисунок~\ref{fig:feedback}).
+\input{components/diagrams/positive-feedback}
+Числовые значения параметров для варианта № 3 приведены в таблице~\ref{tab:parameters}.
+\input{components/tables/parameters}
+\subsection{Расчёт передаточной функции замкнутой системы}
+Для положительной обратной связи:
+\begin{equation}
+W_{\text{замкн}}(s)=\frac{W(s)}{1-W(s)K_{\text{ос}}}
+=\frac{K}{Ts+1-KK_{\text{ос}}}.
+\end{equation}
+Подставляя параметры варианта, получаем
+\begin{equation}
+W_{\text{замкн}}(s)=\frac{0{,}1}{2s+0{,}5}.
+\end{equation}

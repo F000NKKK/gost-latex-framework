@@ -1,0 +1,5 @@
+\RequirePackage{graphicx,float,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\counterwithin{figure}{section}
+\captionsetup[figure]{name=Рисунок,position=bottom,labelsep=endash,justification=centering,font=normalsize,labelfont=normalfont}
+\newcommand{\reportfigure}[4][0.85\linewidth]{\begin{figure}[htbp]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
