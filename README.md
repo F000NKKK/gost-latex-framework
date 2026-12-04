@@ -1,9 +1,21 @@
-# GOST LaTeX framework
+# GOST LaTeX Framework
 
-Независимое ядро технических отчётов. Профиль ориентирован на ГОСТ 7.32-2017 (отчёты о НИР), не на все ГОСТ одновременно. Университетские требования и учебные примеры вынесены в отдельный репозиторий omstu-latex-templates.
+Универсальное ядро технических и учебных документов. Профиль gost ориентирован на ГОСТ 7.32-2017; локальные требования подключаются расширениями. Никаких зависимостей от конкретного вуза.
 
-LuaLaTeX; `main.tex` — чистый документ, `examples/demo.tex` — проверочный пример (сборка из корня). Общий интерфейс: `\documentclass{gost-report}`, `\ReportSetup{...}`, `\ReportTitle`, `\ReportAbstract{объём}{ключевые слова}{текст}`, `\ReportContents`, `\ReportIntroduction`, `\ReportConclusion`, `\ReportSources`, `\ReportAppendix[статус]{название}`. Для расширений: `\ReportBaseline{21pt}`, `\geometry{...}`, `\ReportSectionBreakfalse`, `\ReportNumberWithinSections`. Структурные заголовки автоматически прописные и центрированные; обычные разделы с прописной буквы, без точки после номера. Подразделы имеют вложенность в содержании. Нумерация рисунков, таблиц и формул по умолчанию сквозная.
+```latex
+\documentclass[type=Thesis,profile=gost]{gost-report}
+\input{config/metadata}
+\ReportBuild
+```
 
-Стандарт: https://protect.gost.ru/gost/details/7d280e43-7036-4a69-8e6e-d15867028343 (разделы 5 и 6). Титульная форма здесь общая, не официальная форма НИР. Проверка полного нормативного соответствия и визуальная регрессия ещё необходимы.
+LuaLaTeX. В Overleaf выберите main.tex и LuaLaTeX. Содержимое лежит в content/, оформление в styles/. Демонстрация examples/demo.tex. Подписанные бланки могут передаваться как config/assignment.pdf и config/review.pdf. Это общие заготовки, не утверждённые институциональные формы.
 
-Структурные заголовки прописными только на страницах документа; в содержание попадает название в исходном регистре. Приложения получают собственные кириллические обозначения и отдельную нумерацию разделов, формул, таблиц и рисунков. `ReportGlossary` — общая двухколоночная форма перечня терминов/сокращений.
+## Расширение
+
+`extension=path/package` загружает пакет регистрации до выбора профиля и типа. `\ReportDeclareProfile{name}{parent}{overrides}`, `\ReportDeclareType{name}{parent}{overrides}`, `\ReportExtendProfile`, `\ReportExtendType`, `\ReportDeclarePage`, `\ReportReplacePage`, `\ReportSetFrontPages`, `\ReportSetBodyPages`, `\ReportDeclareField`, `\ReportSetup`. Родитель объявляется первым; один профиль и один тип выбираются на документ. Подробности: [API](docs/api.md).
+
+Типы: Report, ExplanatoryNote, Thesis, Coursework, Courseproject, Lab, Calculation, Practice, Research. Типы описывают композицию; профили — оформление. Порядок: загрузка расширения → профиль → тип → метаданные пользователя → рендеринг.
+
+## Инструменты
+
+`python3 tools/project.py export --type Thesis` — переносимый ZIP. `python3 tools/project.py build --type Thesis` — сборка PDF. Внешний проект задаёт report-project.json и использует `python3 core/tools/project.py ...`. CI проверяет сборку и наследование. Нормативное соответствие каждого профиля проверяется отдельно; успешная компиляция не означает прохождение нормоконтроля.

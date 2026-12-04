@@ -1,5 +1,5 @@
-name: LaTeX smoke tests
-on: [push, pull_request]
+name: Framework regression tests
+on: [push, pull_request, workflow_dispatch]
 jobs:
   compile:
     runs-on: ubuntu-latest
@@ -8,3 +8,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/demo.tex
+      - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode tests/inheritance.tex
+      - run: python3 tools/project.py export --type Thesis
+      - run: python3 tools/project.py build --type Thesis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: framework-pdfs
+          path: |
+            '*.pdf'
+            dist/*.pdf
+            dist/*.zip

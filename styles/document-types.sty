@@ -1,0 +1,26 @@
+% Standard document types define generic composition, not institutional rules.
+\ReportDeclareType{Report}{}{
+  \ReportSetup{kind={Отчёт},subtitle={}}
+  \ReportSetFrontPages{title,contents}
+  \ReportSetBodyPages{introduction,body,conclusion,references,appendices}
+}
+\ReportDeclareType{ExplanatoryNote}{Report}{
+  \ReportEnableFeature{long}
+  \ReportSetup{subtitle={Пояснительная записка}}
+  \ReportSetFrontPages{title,assignment,abstract,contents}
+  \ReportSetBodyPages{glossary,introduction,body,conclusion,references,appendices}
+}
+\ReportDeclareType{Thesis}{ExplanatoryNote}{
+  \ReportEnableFeature{thesis}
+  \ReportSetup{kind={Выпускная квалификационная работа}}
+}
+\ReportDeclareType{Coursework}{ExplanatoryNote}{\ReportSetup{kind={Курсовая работа}}}
+\ReportDeclareType{Courseproject}{Coursework}{\ReportSetup{kind={Курсовой проект}}}
+\ReportDeclareType{Lab}{Report}{\ReportSetup{subtitle={по лабораторной работе № \ReportField{number}}}}
+\ReportDeclareType{Calculation}{Report}{\ReportSetup{kind={Расчётно-графическая работа}}}
+\ReportDeclareType{Practice}{Report}{\ReportSetup{kind={Отчёт о практике}}}
+\ReportDeclareType{Research}{Report}{
+  \ReportSetup{kind={Отчёт о научно-исследовательской работе}}
+  \ReportSetFrontPages{title,abstract,contents}
+  \ReportSetBodyPages{glossary,introduction,body,conclusion,references,appendices}
+}

@@ -4,26 +4,49 @@
 \newcommand{\ReportField}[1]{\csname reportfield@#1\endcsname}
 \ReportDeclareField{organization}{Наименование организации}
 \ReportDeclareField{division}{Наименование подразделения}
+\ReportDeclareField{faculty}{Факультет}
+\ReportDeclareField{department}{Кафедра}
+\ReportDeclareField{program}{Направление подготовки}
+\ReportDeclareField{discipline}{Дисциплина}
 \ReportDeclareField{kind}{Отчёт}
 \ReportDeclareField{subtitle}{}
 \ReportDeclareField{topic}{Тема работы}
 \ReportDeclareField{code}{}
 \ReportDeclareField{author}{Фамилия Имя Отчество}
+\ReportDeclareField{student-short}{И. О. Фамилия}
 \ReportDeclareField{group}{}
 \ReportDeclareField{supervisor}{И. О. Фамилия}
 \ReportDeclareField{supervisor-role}{Руководитель}
+\ReportDeclareField{head}{И. О. Фамилия}
+\ReportDeclareField{reviewer}{И. О. Фамилия}
+\ReportDeclareField{course}{}
+\ReportDeclareField{deadline}{}
+\ReportDeclareField{number}{1}
+\ReportDeclareField{variant}{}
 \ReportDeclareField{city}{Город}
 \ReportDeclareField{year}{\the\year}
-\newcommand{\ReportTitle}{\clearpage\thispagestyle{empty}\begingroup\setlength{\parindent}{0pt}\centering
-\ReportField{organization}\par\ReportField{division}\par
-\vfill
-\textbf{\MakeUppercase{\ReportField{kind}}}\par
-\ReportField{subtitle}\par\medskip
-\ReportField{topic}\par\ReportField{code}\par
-\vfill
-\begin{tabularx}{\linewidth}{@{}X c r@{}}
-Исполнитель & \rule{25mm}{0.4pt} & \ReportField{author}\\
-\ReportField{group} & &\\[8mm]
-\ReportField{supervisor-role} & \rule{25mm}{0.4pt} & \ReportField{supervisor}
-\end{tabularx}\par
-\vfill\ReportField{city}\space\ReportField{year}\par\endgroup\clearpage}
+\ReportDeclareField{content-dir}{content}
+\ReportDeclareField{form-dir}{config}
+% Shared title layout, header/body supplied by a profile or the default title.
+\newenvironment{ReportTitlePage}{%
+  \clearpage\thispagestyle{empty}\begingroup
+  \setlength{\parindent}{0pt}\setstretch{1}\centering
+}{%
+  \par\vfill\centering\ReportField{city}\space\ReportField{year}\par
+  \endgroup\clearpage
+}
+\newcommand{\ReportSignatureRow}[2]{#1 & \rule{18mm}{.4pt} & #2\\[4mm]}
+\newcommand{\ReportTitle}{%
+  \begin{ReportTitlePage}
+  \ReportField{organization}\par\ReportField{division}\par
+  \vfill
+  \textbf{\MakeUppercase{\ReportField{kind}}}\par
+  \ReportField{subtitle}\par\medskip
+  \ReportField{topic}\par\ReportField{code}\par
+  \vfill
+  \begin{tabularx}{\linewidth}{@{}X c >{\raggedleft\arraybackslash}p{.38\linewidth}@{}}
+  \ReportSignatureRow{Исполнитель}{\ReportField{author}}
+  \ReportSignatureRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
+  \end{tabularx}
+  \end{ReportTitlePage}
+}

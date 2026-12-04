@@ -1,0 +1,13 @@
+{
+  "class": "gost-report",
+  "type": "Report",
+  "profile": "gost",
+  "include": [
+    "gost-report.cls",
+    "styles",
+    "config",
+    "content",
+    "figures",
+    ".latexmkrc"
+  ]
+}

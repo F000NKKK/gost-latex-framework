@@ -1,0 +1,46 @@
+% Pages are named render functions, not copies of documents.
+\newcommand{\ReportDeclarePage}[2]{%
+  \ifcsdef{Report@page@#1}{\PackageError{gost-report}{Duplicate page '#1'}{Use ReportReplacePage.}}{\csdef{Report@page@#1}{#2}}%
+}
+\newcommand{\ReportReplacePage}[2]{%
+  \ifcsdef{Report@page@#1}{\csdef{Report@page@#1}{#2}}{\PackageError{gost-report}{Unknown page '#1'}{Declare it first.}}%
+}
+\newcommand{\ReportRenderPage}[1]{%
+  \ifcsdef{Report@page@#1}{\csuse{Report@page@#1}}{\PackageError{gost-report}{Unknown page '#1'}{Declare it before rendering.}}%
+}
+\newcommand{\ReportSetFrontPages}[1]{\def\Report@frontpages{#1}}
+\newcommand{\ReportSetBodyPages}[1]{\def\Report@bodypages{#1}}
+\newcommand{\Report@renderlist}[1]{\forcsvlist{\ReportRenderPage}{#1}}
+\newcommand{\ReportInputContent}[1]{%
+  \IfFileExists{\ReportField{content-dir}/#1.tex}{\input{\ReportField{content-dir}/#1.tex}}{%
+    \IfFileExists{\GostCoreRoot/content/#1.tex}{\input{\GostCoreRoot/content/#1.tex}}{%
+      \PackageError{gost-report}{Missing content '#1'}{Supply the content file or replace the page.}%
+    }%
+  }%
+}
+\newcommand{\ReportForm}[3]{%
+  \IfFileExists{#1}{\ReportExternalPages{#1}}{%
+    \clearpage\ReportCenteredHeading{#2}#3\par\clearpage
+  }%
+}
+\newcommand{\ReportBeginFrontMatter}{\pagestyle{fancy}}
+\newcommand{\ReportEndFrontMatter}{\pagestyle{fancy}}
+\newcommand{\ReportHideFrontNumbers}{\renewcommand{\ReportBeginFrontMatter}{\pagestyle{empty}}}
+\newcommand{\ReportFrontMatter}{%
+  \ReportBeginFrontMatter
+  \expandafter\Report@renderlist\expandafter{\Report@frontpages}%
+  \clearpage\ReportEndFrontMatter
+}
+\newcommand{\ReportBody}{\expandafter\Report@renderlist\expandafter{\Report@bodypages}}
+\newcommand{\ReportBuild}{\begin{document}\ReportFrontMatter\ReportBody\end{document}}
+\ReportDeclarePage{title}{\ReportTitle}
+\ReportDeclarePage{assignment}{\ReportForm{\ReportField{form-dir}/assignment.pdf}{Задание}{\ReportInputContent{assignment}}}
+\ReportDeclarePage{review}{\ReportForm{\ReportField{form-dir}/review.pdf}{Отзыв}{\ReportInputContent{review}}}
+\ReportDeclarePage{abstract}{\ReportInputContent{abstract}}
+\ReportDeclarePage{contents}{\ReportContents}
+\ReportDeclarePage{glossary}{\ReportInputContent{glossary}}
+\ReportDeclarePage{introduction}{\ReportInputContent{introduction}}
+\ReportDeclarePage{body}{\ReportInputContent{body}}
+\ReportDeclarePage{conclusion}{\ReportInputContent{conclusion}}
+\ReportDeclarePage{references}{\ReportInputContent{references}}
+\ReportDeclarePage{appendices}{\ReportInputContent{appendices}}

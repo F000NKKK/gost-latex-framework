@@ -1,7 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{gost-report}[2026/12/04 v0.2 Generic technical reports]
+\ProvidesPackage{gost-report}[2026/12/04 v0.4 Generic technical reports]
+\newcommand{\GostCoreRoot}{.}
 \newcommand{\GostCorePath}{styles}
-\IfFileExists{core/styles/typography.sty}{\renewcommand{\GostCorePath}{core/styles}}{}
+\IfFileExists{core/styles/typography.sty}{\renewcommand{\GostCoreRoot}{core}\renewcommand{\GostCorePath}{core/styles}}{}
 \input{\GostCorePath/typography.sty}
 \input{\GostCorePath/page-layout.sty}
 \input{\GostCorePath/headings.sty}
@@ -15,3 +16,6 @@
 \hypersetup{hidelinks}
 \input{\GostCorePath/structure.sty}
 \input{\GostCorePath/metadata.sty}
+\input{\GostCorePath/registry.sty}
+\input{\GostCorePath/composition.sty}
+\input{\GostCorePath/document-types.sty}

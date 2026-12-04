@@ -1,0 +1,7 @@
+\ProvidesPackage{tests/extension}[2026/12/04 test extension]
+\ReportDeclareField{test-marker}{unset}
+\ReportDeclareProfile{test-parent}{gost}{\ReportSetup{test-marker={parent}}}
+\ReportDeclareProfile{test-child}{test-parent}{\ReportSetup{city={Test City}}}
+\ReportExtendType{Coursework}{\ReportEnableFeature{review}}
+\ReportDeclarePage{test-page}{\ReportCenteredHeading{Проверка наследования}Success.}
+\ReportDeclareType{Test}{Courseproject}{\ReportSetFrontPages{title,test-page,contents}\ReportSetBodyPages{introduction,body,conclusion}}

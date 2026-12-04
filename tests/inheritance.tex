@@ -1,0 +1,11 @@
+\documentclass[type=Test,profile=test-child,extension=tests/extension]{gost-report}
+\edef\ActualMarker{\ReportField{test-marker}}
+\ifdefstring{\ActualMarker}{parent}{}{\PackageError{test}{Parent profile did not execute}{}}
+\edef\ActualCity{\ReportField{city}}
+\ifdefstring{\ActualCity}{Test City}{}{\PackageError{test}{Child profile did not execute}{}}
+\edef\ActualKind{\ReportField{kind}}
+\ifdefstring{\ActualKind}{Курсовой проект}{}{\PackageError{test}{Type inheritance failed}{}}
+\ReportIfFeatureTF{long}{}{\PackageError{test}{Missing inherited long feature}{}}
+\ReportIfFeatureTF{review}{}{\PackageError{test}{Missing extended feature}{}}
+\ReportIfFeatureTF{thesis}{\PackageError{test}{Unexpected thesis feature}{}}{}
+\ReportBuild

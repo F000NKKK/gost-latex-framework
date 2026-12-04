@@ -1,0 +1,42 @@
+% Universal single-parent registries: declaration order guarantees acyclic inheritance.
+\RequirePackage{etoolbox}
+\newcommand{\Report@declare}[4]{%
+  \ifcsdef{Report@#1@#2}{%
+    \PackageError{gost-report}{Duplicate #1 '#2'}{Use ReportExtendType or ReportExtendProfile.}%
+  }{%
+    \ifstrempty{#3}{%
+      \csdef{Report@#1@#2}{#4}%
+    }{%
+      \ifcsdef{Report@#1@#3}{%
+        \csdef{Report@#1@#2}{\csuse{Report@#1@#3}#4}%
+      }{\PackageError{gost-report}{Unknown parent #1 '#3'}{Declare parents before children.}}%
+    }%
+  }%
+}
+\newcommand{\Report@extend}[3]{%
+  \ifcsdef{Report@#1@#2}{\csappto{Report@#1@#2}{#3}}{%
+    \PackageError{gost-report}{Unknown #1 '#2'}{Declare it before extending.}%
+  }%
+}
+\newcommand{\Report@select}[2]{%
+  \ifcsdef{Report@selected@#1}{%
+    \PackageError{gost-report}{A #1 has already been selected}{Select one type and one profile per document.}%
+  }{%
+    \ifcsdef{Report@#1@#2}{%
+      \csdef{Report@selected@#1}{#2}%
+      \csuse{Report@#1@#2}%
+    }{\PackageError{gost-report}{Unknown #1 '#2'}{Check the extension and class options.}}%
+  }%
+}
+\newcommand{\ReportDeclareProfile}[3]{\Report@declare{profile}{#1}{#2}{#3}}
+\newcommand{\ReportExtendProfile}[2]{\Report@extend{profile}{#1}{#2}}
+\newcommand{\ReportUseProfile}[1]{\Report@select{profile}{#1}}
+\newcommand{\ReportDeclareType}[3]{\Report@declare{type}{#1}{#2}{#3}}
+\newcommand{\ReportExtendType}[2]{\Report@extend{type}{#1}{#2}}
+\newcommand{\ReportUseType}[1]{\Report@select{type}{#1}}
+\newcommand{\ReportCurrentProfile}{\csuse{Report@selected@profile}}
+\newcommand{\ReportCurrentType}{\csuse{Report@selected@type}}
+\newcommand{\ReportEnableFeature}[1]{\cslet{Report@feature@#1}\@firstoftwo}
+\newcommand{\ReportDisableFeature}[1]{\cslet{Report@feature@#1}\@secondoftwo}
+\newcommand{\ReportIfFeatureTF}[1]{\ifcsdef{Report@feature@#1}{\csuse{Report@feature@#1}}{\@secondoftwo}}
+\ReportDeclareProfile{gost}{}{}
