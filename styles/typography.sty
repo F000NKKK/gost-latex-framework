@@ -1,7 +1,7 @@
 \RequirePackage{iftex}
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}\newfontfamily\cyrillicfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}\newfontfamily\cyrillicfont{Liberation Serif}}{\setmainfont{DejaVu Serif}\newfontfamily\cyrillicfont{DejaVu Serif}}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}\newfontfamily\cyrillicfont{Times New Roman}}{\IfFontExistsTF{PT Astra Serif}{\setmainfont{PT Astra Serif}\newfontfamily\cyrillicfont{PT Astra Serif}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}\newfontfamily\cyrillicfont{Liberation Serif}}{\setmainfont{DejaVu Serif}\newfontfamily\cyrillicfont{DejaVu Serif}\PackageWarning{gost-report}{Times-compatible serif font unavailable}}}}
 \setsansfont{DejaVu Sans}
 \newfontfamily\cyrillicfontsf{DejaVu Sans}
 \setmonofont{DejaVu Sans Mono}
@@ -18,3 +18,4 @@
 \setlength{\emergencystretch}{2em}
 \RequirePackage{etoolbox}
 \newcommand{\ReportBaseline}[1]{\AtBeginDocument{\setstretch{1}\apptocmd{\normalsize}{\fontsize{14}{#1}\selectfont}{}{\PackageWarning{gost-report}{Cannot set exact baseline}}\normalsize}}
+\newcommand{\ReportSingleSpacing}{\setstretch{1}\fontsize{14}{16.8}\selectfont}

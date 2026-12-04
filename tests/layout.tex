@@ -1,0 +1,22 @@
+\documentclass[type=Lab,profile=gost]{gost-report}
+\ReportBaseline{21pt}
+\ReportHideFrontNumbers
+\begin{document}
+\ReportFrontMatter
+\ReportIntroduction
+Проверка интервала: первая строка.\\Вторая строка.
+\section{Проверка таблиц и рисунков}
+\begin{table}[H]
+\reporttable{Проверочная таблица}{tab:test}
+\reporttablesize
+\begin{tabularx}{\linewidth}{|X|Y|}\hline
+Размер таблицы & Значение\\\hline
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering\rule{40mm}{15mm}
+\caption{Достаточно длинная подпись для проверки межстрочного интервала в двух строках подписи иллюстрации}
+\end{figure}
+\begin{lstlisting}
+print('test')
+\end{lstlisting}
+\end{document}

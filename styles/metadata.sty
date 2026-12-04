@@ -3,6 +3,9 @@
 \newcommand{\ReportSetup}[1]{\setkeys{report}{#1}}
 \newcommand{\ReportField}[1]{\csname reportfield@#1\endcsname}
 \ReportDeclareField{organization}{Наименование организации}
+\ReportDeclareField{organization-short}{}
+\ReportDeclareField{ministry}{}
+\ReportDeclareField{consultants}{}
 \ReportDeclareField{division}{Наименование подразделения}
 \ReportDeclareField{faculty}{Факультет}
 \ReportDeclareField{department}{Кафедра}
@@ -30,11 +33,12 @@
 % Shared title layout, header/body supplied by a profile or the default title.
 \newenvironment{ReportTitlePage}{%
   \clearpage\thispagestyle{empty}\begingroup
-  \setlength{\parindent}{0pt}\setstretch{1}\centering
+  \setlength{\parindent}{0pt}\ReportSingleSpacing\centering
 }{%
   \par\vfill\centering\ReportField{city}\space\ReportField{year}\par
   \endgroup\clearpage
 }
+\newcommand{\ReportDatedSignatureRow}[2]{#1\par#2 & \rule{18mm}{.4pt}\par подпись & \rule{23mm}{.4pt}\par дата\\[3mm]}
 \newcommand{\ReportSignatureRow}[2]{#1 & \rule{18mm}{.4pt} & #2\\[4mm]}
 \newcommand{\ReportTitle}{%
   \begin{ReportTitlePage}

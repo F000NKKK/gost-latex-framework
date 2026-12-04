@@ -15,9 +15,13 @@ jobs:
     container: texlive/texlive:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install reference fonts and PDF tools
+        run: apt-get update && apt-get install -y --no-install-recommends fonts-liberation poppler-utils
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/demo.tex
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode tests/inheritance.tex
+      - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode tests/layout.tex
+      - run: python3 tools/check_layout.py layout.pdf --fixture
       - run: python3 tools/project.py export --type Thesis
       - run: python3 tools/project.py build --type Thesis
       - name: Prepare downloadable examples

@@ -2,6 +2,7 @@
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot[C]{\normalfont\thepage}
+% Centre the page number on the sheet, not in the asymmetric text area.
+\fancyfoot[C]{\normalfont\fontsize{14}{16.8}\selectfont\makebox[0pt][c]{\hspace*{-\dimexpr 2\oddsidemargin+2in+\textwidth-\paperwidth\relax}\thepage}}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
