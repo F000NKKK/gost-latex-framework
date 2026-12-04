@@ -16,4 +16,5 @@
 \RequirePackage{enumitem}
 \setlist[itemize]{label=–,leftmargin=25mm,labelindent=12.5mm,labelsep=3mm,nosep}
 \setlength{\emergencystretch}{2em}
-\newcommand{\ReportBaseline}[1]{\AtBeginDocument{\setstretch{1}\fontsize{14}{#1}\selectfont}}
+\RequirePackage{etoolbox}
+\newcommand{\ReportBaseline}[1]{\AtBeginDocument{\setstretch{1}\apptocmd{\normalsize}{\fontsize{14}{#1}\selectfont}{}{\PackageWarning{gost-report}{Cannot set exact baseline}}\normalsize}}

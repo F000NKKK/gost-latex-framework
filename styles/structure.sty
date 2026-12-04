@@ -1,10 +1,35 @@
 \newcommand{\ReportIntroduction}{\ReportStructural{Введение}}
 \newcommand{\ReportConclusion}{\ReportStructural{Заключение}}
-\newcommand{\ReportAbstract}[3]{\clearpage\ReportCenteredHeading{Реферат}#1\par\medskip\noindent\MakeUppercase{#2}\par\medskip#3\par\clearpage}
+\newcommand{\ReportAbstract}[3]{\clearpage\ReportCenteredHeading{Реферат}#1\par\medskip\MakeUppercase{#2}\par\medskip#3\par\clearpage}
 \newcommand{\ReportDefinitions}{\ReportStructural{Термины и определения}}
 \newcommand{\ReportAbbreviations}{\ReportStructural{Перечень сокращений и обозначений}}
 \newcommand{\ReportSources}{\ReportStructural{Список использованных источников}}
 \newcommand{\ReportExternalPages}[1]{\clearpage\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{#1}}
 \newcounter{reportappendix}
 \newcommand{\ReportAppendixLetter}{\ifcase\value{reportappendix}\or А\or Б\or В\or Г\or Д\or Е\or Ж\or И\or К\or Л\or М\or Н\or П\or Р\or С\or Т\or У\or Ф\or Х\or Ц\or Ш\or Щ\or Э\or Ю\or Я\else\arabic{reportappendix}\fi}
-\newcommand{\ReportAppendix}[2][справочное]{\clearpage\refstepcounter{reportappendix}\phantomsection\ReportCenteredHeading{Приложение \ReportAppendixLetter}\begin{center}(#1)\par\medskip\textbf{#2}\end{center}\addcontentsline{toc}{section}{Приложение \ReportAppendixLetter\space #2}}
+\renewcommand{\thereportappendix}{\ReportAppendixLetter}
+\newcommand{\ReportAppendix}[2][справочное]{%
+  \clearpage
+  \refstepcounter{reportappendix}%
+  \ReportCenteredHeading{Приложение \ReportAppendixLetter}%
+  \begin{center}(#1)\par\medskip\textbf{#2}\end{center}%
+  \addcontentsline{toc}{section}{Приложение \ReportAppendixLetter\space (#1). #2}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \counterwithout{figure}{section}%
+  \counterwithout{table}{section}%
+  \counterwithout{equation}{section}%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}%
+  \renewcommand{\thesection}{\ReportAppendixLetter.\arabic{section}}%
+  \renewcommand{\thefigure}{\ReportAppendixLetter.\arabic{figure}}%
+  \renewcommand{\thetable}{\ReportAppendixLetter.\arabic{table}}%
+  \renewcommand{\theequation}{\ReportAppendixLetter.\arabic{equation}}%
+  \renewcommand{\theHsection}{appendix.\arabic{reportappendix}.\arabic{section}}%
+  \renewcommand{\theHfigure}{appendix.\arabic{reportappendix}.\arabic{figure}}%
+  \renewcommand{\theHtable}{appendix.\arabic{reportappendix}.\arabic{table}}%
+  \renewcommand{\theHequation}{appendix.\arabic{reportappendix}.\arabic{equation}}%
+  \ReportSectionBreakfalse
+}
+% Shared two-column glossary (terms in the left column, definitions on the right).
+\newenvironment{ReportGlossary}{\par\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}@{\enspace–\enspace}X@{}}}{\end{tabularx}\par}
