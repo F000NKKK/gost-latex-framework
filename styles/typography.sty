@@ -1,21 +1,7 @@
 \RequirePackage{iftex}
-\ifLuaTeX\else\PackageError{gost-report}{Use LuaLaTeX}{Select LuaLaTeX in Overleaf}\fi
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
-% Explicit Cyrillic families avoid script-detection errors with legacy
-% Microsoft core fonts, even when the font contains Cyrillic glyphs.
-\IfFontExistsTF{Times New Roman}{
-  \setmainfont{Times New Roman}
-  \newfontfamily\cyrillicfont{Times New Roman}
-}{
-  \IfFontExistsTF{Liberation Serif}{
-    \setmainfont{Liberation Serif}
-    \newfontfamily\cyrillicfont{Liberation Serif}
-  }{
-    \setmainfont{DejaVu Serif}
-    \newfontfamily\cyrillicfont{DejaVu Serif}
-  }
-}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}\newfontfamily\cyrillicfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}\newfontfamily\cyrillicfont{Liberation Serif}}{\setmainfont{DejaVu Serif}\newfontfamily\cyrillicfont{DejaVu Serif}}}
 \setsansfont{DejaVu Sans}
 \newfontfamily\cyrillicfontsf{DejaVu Sans}
 \setmonofont{DejaVu Sans Mono}
@@ -28,5 +14,6 @@
 \setlength{\parskip}{0pt}
 \RequirePackage{indentfirst}
 \RequirePackage{enumitem}
-\setlist[itemize]{label=—,leftmargin=25mm,labelindent=12.5mm,labelsep=3mm,nosep}
+\setlist[itemize]{label=–,leftmargin=25mm,labelindent=12.5mm,labelsep=3mm,nosep}
 \setlength{\emergencystretch}{2em}
+\newcommand{\ReportBaseline}[1]{\AtBeginDocument{\setstretch{1}\fontsize{14}{#1}\selectfont}}

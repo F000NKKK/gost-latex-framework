@@ -1,5 +1,6 @@
-\RequirePackage{graphicx,float,tikz}
+\RequirePackage{graphicx,float,tikz,pgfplots}
 \usetikzlibrary{arrows.meta,positioning}
-\counterwithin{figure}{section}
-\captionsetup[figure]{name=Рисунок,position=bottom,labelsep=endash,justification=centering,font=normalsize,labelfont=normalfont}
+\pgfplotsset{compat=1.18}
+\captionsetup[figure]{name=Рисунок,position=bottom,labelsep=endash,justification=centering,singlelinecheck=false,font=reportcaption,labelfont=normalfont}
 \newcommand{\reportfigure}[4][0.85\linewidth]{\begin{figure}[htbp]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\ReportNumberWithinSections}{\counterwithin{table}{section}\counterwithin{figure}{section}\counterwithin{equation}{section}}

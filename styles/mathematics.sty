@@ -1,7 +1,6 @@
 \RequirePackage{amsmath,mathtools}
 \RequirePackage{unicode-math}
-\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{\setmathfont{STIX Two Math}}
+\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{\IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}}{\setmathfont{Latin Modern Math}}}
 \newcommand{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand{\Laplace}{\mathcal{L}}
 \newcommand{\transfer}[2]{\frac{#1}{#2}}
-% Формулы нумеруются сквозным образом, как в исправленной ЛР2.

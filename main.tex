@@ -1,15 +1,13 @@
 % !TeX program = lualatex
-\documentclass[14pt,a4paper,oneside]{extarticle}
-\usepackage{styles/gost-report}
+\documentclass{gost-report}
 \input{config/metadata}
 \begin{document}
-\input{frontmatter/titlepage}
-\input{frontmatter/toc}
+\ReportTitle
+\ReportContents
 \input{sections/01-introduction}
 \input{sections/02-theory}
 \input{sections/03-methods}
 \input{sections/04-results}
-\input{sections/05-questions}
 \input{sections/06-conclusion}
 \input{frontmatter/references}
 \end{document}

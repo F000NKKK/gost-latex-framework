@@ -1,0 +1,29 @@
+\RequirePackage{keyval}
+\newcommand{\ReportDeclareField}[2]{\expandafter\newcommand\csname reportfield@#1\endcsname{#2}\define@key{report}{#1}{\expandafter\def\csname reportfield@#1\endcsname{##1}}}
+\newcommand{\ReportSetup}[1]{\setkeys{report}{#1}}
+\newcommand{\ReportField}[1]{\csname reportfield@#1\endcsname}
+\ReportDeclareField{organization}{Наименование организации}
+\ReportDeclareField{division}{Наименование подразделения}
+\ReportDeclareField{kind}{Отчёт}
+\ReportDeclareField{subtitle}{}
+\ReportDeclareField{topic}{Тема работы}
+\ReportDeclareField{code}{}
+\ReportDeclareField{author}{Фамилия Имя Отчество}
+\ReportDeclareField{group}{}
+\ReportDeclareField{supervisor}{И. О. Фамилия}
+\ReportDeclareField{supervisor-role}{Руководитель}
+\ReportDeclareField{city}{Город}
+\ReportDeclareField{year}{\the\year}
+\newcommand{\ReportTitle}{\clearpage\thispagestyle{empty}\begingroup\setlength{\parindent}{0pt}\centering
+\ReportField{organization}\par\ReportField{division}\par
+\vfill
+\textbf{\MakeUppercase{\ReportField{kind}}}\par
+\ReportField{subtitle}\par\medskip
+\ReportField{topic}\par\ReportField{code}\par
+\vfill
+\begin{tabularx}{\linewidth}{@{}X c r@{}}
+Исполнитель & \rule{25mm}{0.4pt} & \ReportField{author}\\
+\ReportField{group} & &\\[8mm]
+\ReportField{supervisor-role} & \rule{25mm}{0.4pt} & \ReportField{supervisor}
+\end{tabularx}\par
+\vfill\ReportField{city}\space\ReportField{year}\par\endgroup\clearpage}

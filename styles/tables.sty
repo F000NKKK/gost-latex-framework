@@ -1,8 +1,7 @@
 \RequirePackage{array,tabularx,longtable,booktabs,multirow}
 \RequirePackage{caption}
-\RequirePackage{chngcntr}
-\counterwithin{table}{section}
-\captionsetup[table]{name=Таблица,position=top,labelsep=endash,justification=raggedright,singlelinecheck=false,font=normalsize,labelfont=normalfont}
+\DeclareCaptionFont{reportcaption}{\normalfont\normalsize}
+\captionsetup[table]{name=Таблица,position=top,labelsep=endash,justification=raggedright,singlelinecheck=false,font=reportcaption,labelfont=normalfont}
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
-\newcommand{\reporttablesize}{\fontsize{12}{14}\selectfont\renewcommand{\arraystretch}{1.25}}
+\newcommand{\reporttablesize}{\fontsize{12}{14}\selectfont\setstretch{1}\renewcommand{\arraystretch}{1.25}}
 \newcommand{\reporttable}[2]{\captionof{table}{#1}\label{#2}}

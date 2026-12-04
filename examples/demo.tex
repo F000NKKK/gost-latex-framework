@@ -1,0 +1,28 @@
+\documentclass{gost-report}
+\ReportSetup{topic={Демонстрация технического отчёта}}
+\begin{document}
+\ReportTitle
+\ReportAbstract{Отчёт содержит примеры формул, таблиц и рисунков.}{МОДЕЛЬ, РАСЧЁТ, ГРАФИК, ТАБЛИЦА, ОТЧЁТ}{Показано использование общих компонентов.}
+\ReportContents
+\ReportIntroduction
+Пример оформления. Ссылки: формула~\eqref{eq:demo}, таблица~\ref{tab:demo}, рисунок~\ref{fig:demo}.
+\section{Математическая модель}
+\subsection{Расчёт}
+\begin{equation}\label{eq:demo} f(x)=x^2.\end{equation}
+\begin{table}[H]
+\reporttable{Пример данных}{tab:demo}
+\reporttablesize
+\begin{tabularx}{\linewidth}{|Y|Y|}\hline $x$&$f(x)$\\\hline 2&4\\\hline\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[width=.75\linewidth,height=55mm,xlabel={$x$},ylabel={$f(x)$}]\addplot[black,domain=0:3]{x^2};\end{axis}\end{tikzpicture}
+\caption{Пример графика}\label{fig:demo}\end{figure}
+\ReportConclusion
+Продемонстрированы основные элементы.
+\ReportSources
+\begin{enumerate}\item ГОСТ 7.32-2017.\end{enumerate}
+\ReportAppendix{Пример листинга}
+\begin{lstlisting}[language=Python]
+print(2**2)
+\end{lstlisting}
+\end{document}

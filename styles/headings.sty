@@ -1,8 +1,17 @@
 \RequirePackage{titlesec}
-\titleformat{\section}{\normalfont\bfseries\fontsize{14}{20.94}\selectfont}{\thesection.}{1.5mm}{}
-\titleformat{\subsection}{\normalfont\bfseries\fontsize{14}{20.94}\selectfont}{\thesubsection.}{4mm}{}
-\titleformat{name=\section,numberless}{\normalfont\bfseries\centering\fontsize{14}{20.94}\selectfont}{}{0pt}{}
-\titlespacing{\section}{12.5mm}{12pt}{12pt}
+\newif\ifReportSectionBreak
+\ReportSectionBreaktrue
+\newcommand{\sectionbreak}{\ifReportSectionBreak\clearpage\fi}
+\newcommand{\ReportHeadingFont}{\normalfont\bfseries\normalsize\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\titleformat{\section}[hang]{\ReportHeadingFont}{\thesection}{0.7em}{}
+\titleformat{\subsection}[hang]{\ReportHeadingFont}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}[hang]{\ReportHeadingFont}{\thesubsubsection}{0.7em}{}
+\titleformat{name=\section,numberless}[block]{\ReportHeadingFont\centering}{}{0pt}{\MakeUppercase}
+\titlespacing{\section}{12.5mm}{0pt}{12pt}
 \titlespacing{\subsection}{12.5mm}{12pt}{12pt}
+\titlespacing{\subsubsection}{12.5mm}{12pt}{12pt}
 \titlespacing{name=\section,numberless}{0pt}{0pt}{12pt}
-\newcommand{\unnumberedsection}[1]{\clearpage\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+% Explicit structural heading: independent of article/TOC language hooks.
+\newcommand{\ReportCenteredHeading}[1]{\par\begingroup\centering\ReportHeadingFont\MakeUppercase{#1}\par\endgroup\vspace{12pt}}
+\newcommand{\ReportStructural}[1]{\clearpage\phantomsection\ReportCenteredHeading{#1}\addcontentsline{toc}{section}{\MakeUppercase{#1}}}
+\newcommand{\unnumberedsection}[1]{\ReportStructural{#1}}

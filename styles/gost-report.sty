@@ -1,12 +1,17 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{styles/gost-report}[2026/12/04 Technical report]
-\input{styles/typography.sty}
-\input{styles/page-layout.sty}
-\input{styles/headings.sty}
-\input{styles/contents.sty}
-\input{styles/mathematics.sty}
-\input{styles/tables.sty}
-\input{styles/figures.sty}
-\input{styles/listings.sty}
+\ProvidesPackage{gost-report}[2026/12/04 v0.2 Generic technical reports]
+\newcommand{\GostCorePath}{styles}
+\IfFileExists{core/styles/typography.sty}{\renewcommand{\GostCorePath}{core/styles}}{}
+\input{\GostCorePath/typography.sty}
+\input{\GostCorePath/page-layout.sty}
+\input{\GostCorePath/headings.sty}
+\input{\GostCorePath/contents.sty}
+\input{\GostCorePath/mathematics.sty}
+\input{\GostCorePath/tables.sty}
+\input{\GostCorePath/figures.sty}
+\input{\GostCorePath/listings.sty}
+\RequirePackage{pdfpages}
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
+\input{\GostCorePath/structure.sty}
+\input{\GostCorePath/metadata.sty}
