@@ -5,16 +5,16 @@
   \ReportSetBodyPages{introduction,body,conclusion,references,appendices}
 }
 \ReportDeclareType{ExplanatoryNote}{Report}{
-  \ReportEnableFeature{long}
-  \ReportSetup{subtitle={Пояснительная записка}}
+  \ReportEnableFeature{long}\ReportEnableFeature{standalone-note}
+  \ReportSetup{kind={Пояснительная записка},subtitle={}}
   \ReportSetFrontPages{title,assignment,abstract,contents}
   \ReportSetBodyPages{glossary,introduction,body,conclusion,references,appendices}
 }
 \ReportDeclareType{Thesis}{ExplanatoryNote}{
-  \ReportEnableFeature{thesis}
-  \ReportSetup{kind={Выпускная квалификационная работа}}
+  \ReportEnableFeature{thesis}\ReportDisableFeature{standalone-note}
+  \ReportSetup{kind={Выпускная квалификационная работа},subtitle={Пояснительная записка}}
 }
-\ReportDeclareType{Coursework}{ExplanatoryNote}{\ReportSetup{kind={Курсовая работа}}}
+\ReportDeclareType{Coursework}{ExplanatoryNote}{\ReportDisableFeature{standalone-note}\ReportSetup{kind={Курсовая работа},subtitle={Пояснительная записка}}}
 \ReportDeclareType{Courseproject}{Coursework}{\ReportSetup{kind={Курсовой проект}}}
 \ReportDeclareType{Lab}{Report}{\ReportSetup{subtitle={по лабораторной работе № \ReportField{number}}}}
 \ReportDeclareType{Calculation}{Report}{\ReportSetup{kind={Расчётно-графическая работа}}}

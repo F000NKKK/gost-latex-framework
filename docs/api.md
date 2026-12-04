@@ -19,3 +19,5 @@
 ### Vertical spacing
 
 `\ReportSetEquationSpacing{6bp}` selects the display-math gap above and below each formula; the default uses one body baseline. `\ReportHeadingBeforeSkip`, `\ReportHeadingAfterSkip`, `\ReportCaptionGap`, `\ReportFloatTextGap`, and `\ReportFloatGap` are lengths for profile-level customization. Appendix designation, status and title form one uninterrupted heading block with the body baseline and no extra blank line.
+
+`ReportReferenceList` formats numbered source entries with a paragraph indent and no extra spacing. Use it after `\ReportSources`; ordinary numbered lists use a closing parenthesis. `tools/check_template.py` checks the generated title, page composition, pagination and compilation log. Extensions may specify `--title`, `--hidden-front` and `--review` to reflect local policy.

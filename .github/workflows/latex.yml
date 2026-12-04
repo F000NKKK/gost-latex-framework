@@ -23,7 +23,15 @@ jobs:
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode tests/layout.tex
       - run: python3 tools/check_layout.py layout.pdf --fixture
       - run: python3 tools/project.py export --type Thesis
-      - run: python3 tools/project.py build --type Thesis
+      - name: Validate every registered document type
+        shell: bash
+        run: |
+          for kind in Report ExplanatoryNote Thesis Coursework Courseproject Lab Calculation Practice Research; do
+            python3 tools/project.py build --type "$kind"
+            stem="${kind,,}-gost"
+            python3 tools/check_layout.py "dist/$stem.pdf"
+            python3 tools/check_template.py "dist/$stem.pdf" --type "$kind" --log "dist/$stem.log"
+          done
       - name: Prepare downloadable examples
         run: |
           mkdir -p publish
